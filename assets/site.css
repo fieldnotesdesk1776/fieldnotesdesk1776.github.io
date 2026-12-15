@@ -32,3 +32,29 @@ h2{font-family:SE,"Courier New",monospace;font-weight:400;color:var(--ox);font-s
 .byline{margin-top:36px;font-size:14px;letter-spacing:2px;color:var(--mute)}
 .foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:3px solid var(--ink);padding-top:10px;margin-top:8px;font-size:14px;letter-spacing:1px}
 .back{display:inline-block;margin-top:18px;font-size:15px}
+
+/* ===== Layout v2 (Dec 15): ink header/footer bands + oxblood section bars over white boxes ===== */
+:root{--pad:clamp(16px,4vw,48px);--box:#fffdf7}
+body{background:#e9dfc4;background-image:none}
+.wrap{padding:28px 14px 48px}
+.frame{border:none;background:var(--paper);padding:0;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.frame>*{margin-left:var(--pad);margin-right:var(--pad)}
+.frame>.top,.frame>.hero,.frame>.band,.frame>.foot{margin-left:0;margin-right:0}
+.top{background:var(--ink);color:#e9dfc4;border:none;padding:12px var(--pad)}
+.top .red{color:#e2b3a3}
+.hero,.band{background:var(--ink);color:var(--paper);margin-top:0;padding:10px var(--pad) 34px;border-bottom:6px solid var(--ox)}
+.hero .bio{border-left-color:#c45a4a}
+.band h1{color:var(--paper)}
+h2{background:var(--ox);color:var(--paper);border:none;padding:8px 16px;font-size:20px;margin-top:30px}
+.grid,.handles,.receipts,.box{background:var(--box);border:2px solid var(--ink);border-top:none;margin-top:0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.grid{padding:18px}
+.handles{padding:14px 18px}
+.receipts{padding:14px 18px 14px 36px}
+.box{padding:14px 18px}
+.box .caption,.box .note{margin-top:0}
+.box .receipts{border:none;box-shadow:none;padding:0 0 0 20px;background:none}
+.poster{margin-top:26px}
+.byline{margin-top:30px}
+.foot{background:var(--ink);color:#e9dfc4;border:none;padding:14px var(--pad);margin-top:10px}
+.back{margin-top:22px}
+.frame>.poster{width:calc(100% - 2*var(--pad));max-width:720px;margin-left:auto;margin-right:auto}

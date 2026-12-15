@@ -10,3 +10,6 @@ Public archive of Field Notes dispatches: https://fieldnotesdesk1776.github.io
 
 Stable image URL pattern (used by the scheduler to pull images):
 `https://fieldnotesdesk1776.github.io/dispatches/<NNN>-<slug>/card.png`
+
+## Page structure (dispatch page)
+`.top` + `.band` (dark header with h1), poster, then each section as an `h2` bar followed by a `div.box` (caption) or `ol.receipts` (receipts list).
