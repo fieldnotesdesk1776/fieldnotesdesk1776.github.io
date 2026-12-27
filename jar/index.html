@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Cuss/Discuss Jar | Field Notes</title>
+<meta name="description" content="A swear jar for people who read the news. Cussing: $1. Discussing: free.">
+<meta property="og:title" content="The Cuss/Discuss Jar | Field Notes">
+<meta property="og:description" content="A swear jar for people who read the news. Cussing: $1. Discussing: free.">
+<meta property="og:image" content="https://fieldnotesdesk1776.github.io/assets/seal.png">
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/site.css?v=3">
+<style>
+.jar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:20px 32px;align-items:center;margin-top:26px;border-top:2px solid var(--ink)}
+.jar svg{display:block;width:100%;max-width:360px;margin:auto}
+.jar text{font-family:SE,"Courier New",monospace;text-anchor:middle;fill:var(--ink)}
+.jar button{cursor:pointer;font-size:18px}
+.jar .btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:18px}
+.jar .free{background:var(--box);color:var(--ink)}
+.jar .free:hover{background:#e9dfc4}
+.jar button:focus-visible{outline:3px solid #c98a1b;outline-offset:3px}
+#today{font-family:SE,"Courier New",monospace;font-size:clamp(52px,11vw,80px);line-height:1;color:var(--ox)}
+#say{min-height:3em;margin-top:14px;font-weight:700}
+#empty{background:none;border:0;padding:12px 0;font:inherit;font-size:15px;text-decoration:underline;color:var(--mute)}
+@media(prefers-reduced-motion:no-preference){.drop{animation:drop .45s ease-in}}
+@keyframes drop{from{transform:translateY(-150px);opacity:0}}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="frame">
+ <div class="top"><span>CASE FILE // THE JAR</span><a href="../">THE ARCHIVE &rarr;</a></div>
+ <div class="band"><h1>Come cuss/discuss</h1><p class="bio">A swear jar for people who read the news. Whoever's in power, it fills up.</p></div>
+
+ <div class="box jar">
+  <svg viewBox="0 0 300 330" role="img" aria-label="A glass jar with a slotted lid. The label says: Come cuss / discuss. Cussing one dollar, discussing free.">
+   <ellipse cx="150" cy="308" rx="122" ry="11" opacity=".16"/>
+   <g id="bills"></g>
+   <rect x="42" y="56" width="216" height="252" rx="32" fill="#9fc4cc" fill-opacity=".26" stroke="#6f8f96" stroke-width="5"/>
+   <path d="M62 92v176" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".75"/>
+   <rect x="32" y="22" width="236" height="42" rx="7" fill="#7a1f1f" stroke="#1c1a17" stroke-width="2"/>
+   <rect x="110" y="37" width="80" height="9" rx="4.5" fill="#1c1a17"/>
+   <path d="M66 112H234V218H66Z" fill="#fffdf7" stroke="#1c1a17" stroke-width="2"/>
+   <text x="150" y="144" font-size="23">COME CUSS</text><text x="150" y="170" font-size="23">/ DISCUSS</text>
+   <text x="150" y="191" font-size="14">Cussing: $1</text><text x="150" y="208" font-size="14">Discussing: free</text>
+  </svg>
+  <div>
+   <div id="today">$0</div>
+   <p>in your jar today. <span id="all"></span></p>
+   <div class="btns"><button class="btn" id="cuss" type="button">I CUSSED (+$1)</button><button class="btn free" id="disc" type="button">DISCUSS (FREE)</button></div>
+   <p id="say" aria-live="polite">Read a dispatch. Come back. Be honest.</p>
+   <button id="empty" type="button">Empty the jar</button>
+  </div>
+ </div>
+ <p class="note">Pretend money, real feelings. Your count stays in this browser and nobody else sees it, including the desk.</p>
+
+ <h2>THE DISCUSS PART</h2>
+ <ul class="handles">
+  <li><b>Instagram</b> <a href="https://www.instagram.com/fieldnotesdesk1776/">@fieldnotesdesk1776</a></li>
+  <li><b>Threads</b> <a href="https://www.threads.com/@fieldnotesdesk1776">@fieldnotesdesk1776</a></li>
+  <li><b>Bluesky</b> <a href="https://bsky.app/profile/fieldnotesdesk1776.bsky.social">@fieldnotesdesk1776</a></li>
+  <li><b>X</b> <a href="https://x.com/fieldnotes1776">@fieldnotes1776</a></li>
+  <li><b>Facebook</b> <a href="https://www.facebook.com/fieldnotesdesk1776">Field Notes</a></li>
+ </ul>
+
+ <a class="back" href="../">&larr; Latest dispatches</a>
+ <div class="foot" style="margin-top:28px"><span>FIELD NOTES // DAILY DISPATCH</span><span>READER-SUPPORTED · <a href="https://ko-fi.com/fieldnotesdesk1776">SUPPORT THE DESK</a></span></div>
+</div></div>
+<script>
+{
+const $ = id => document.getElementById(id);
+const KEY = 'fn-cuss-jar', MAX_BILLS = 16;
+const LINES = ['Noted for the record.', 'Understandable.', 'The desk has heard worse. The desk has said worse.', 'Strongly worded. Now write your rep.', 'Sustained.', 'Let the record show you waited this long.'];
+const FREE = ['No charge. Pull up a chair.', 'Free of charge, like the First Amendment.', 'Good. Bring receipts.'];
+const MARKS = {5: 'Five bucks. Rough news day.', 10: 'Ten. Maybe skip the comments section.', 20: 'Twenty. The jar is deeply concerned.', 50: 'Fifty. The jar is requesting supplemental funding.', 100: 'One hundred. The jar is now a line item.'};
+
+const day = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].join('-'); };
+let jar = {day: day(), today: 0, all: 0};
+try {
+  const s = JSON.parse(localStorage.getItem(KEY));
+  if (s && Number.isInteger(s.today) && Number.isInteger(s.all)) jar = {day: String(s.day), today: s.today, all: s.all};
+} catch (e) { /* storage blocked: the jar still works for this visit */ }
+
+function rollover() { if (jar.day !== day()) { jar.day = day(); jar.today = 0; } }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(jar)); } catch (e) {} }
+
+function draw(dropped) {
+  const n = Math.min(jar.today, MAX_BILLS);
+  $('bills').innerHTML = Array.from({length: n}, (_, i) =>
+    `<g transform="translate(${74 + (i * 41) % 76} ${256 - i * 10}) rotate(${(i * 47) % 40 - 20} 42 16)"><g${dropped && i === n - 1 ? ' class="drop"' : ''}>` +
+    '<path d="M0 0H84V32H0Z" fill="#7fa37a" stroke="#4d6d4a" stroke-width="2"/><circle cx="42" cy="16" r="10" fill="#cfe0c8"/></g></g>').join('');
+  $('today').textContent = '$' + jar.today;
+  $('all').textContent = jar.all > jar.today ? `$${jar.all} all told.` : '';
+}
+
+$('cuss').addEventListener('click', () => {
+  rollover(); jar.today++; jar.all++; save(); draw(true);
+  $('say').textContent = MARKS[jar.today] || LINES[jar.all % LINES.length];
+});
+let free = 0;
+$('disc').addEventListener('click', () => { $('say').textContent = FREE[free++ % FREE.length]; });
+$('empty').addEventListener('click', () => {
+  jar = {day: day(), today: 0, all: 0}; save(); draw();
+  $('say').textContent = 'Jar emptied. Clean slate, clean mouth.';
+});
+rollover(); draw();
+}
+</script>
+</body>
+</html>
